@@ -57,6 +57,10 @@ select{border:1.5px solid var(--line);background:var(--card);border-radius:10px;
 .cnt{color:var(--mute);font-weight:600;font-size:13.5px}
 .sp{flex:1}
 .timer{border:1.5px solid var(--line);border-radius:10px;padding:5px 12px;font-weight:800;font-variant-numeric:tabular-nums;display:inline-flex;gap:6px;align-items:center;color:var(--blue)}
+.timer{flex:none;white-space:nowrap}
+#clock{display:inline-flex}
+#clock .d{display:inline-block;width:.66em;text-align:center}
+#clock .c{display:inline-block;width:.34em;text-align:center}
 .timer.warn{color:var(--bad);border-color:var(--badln)}
 .submit{border:0;border-radius:10px;background:#16a34a;color:#fff;font-weight:800;padding:8px 16px;min-height:38px}
 .strip{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;border-bottom:1px solid var(--line);scrollbar-width:thin}
@@ -323,7 +327,9 @@ function newExam(){
 
 function clock(){
   const left = Math.max(0, Math.round((S.end - Date.now())/1000));
-  $("clock").textContent = `${String(Math.floor(left/60)).padStart(2,"0")}:${String(left%60).padStart(2,"0")}`;
+  const txt = `${String(Math.floor(left/60)).padStart(2,"0")}:${String(left%60).padStart(2,"0")}`;
+  $("clock").setAttribute("aria-label", `Còn ${txt}`);
+  $("clock").innerHTML = [...txt].map(ch => ch === ":" ? `<span class="c">:</span>` : `<span class="d">${ch}</span>`).join("");
   $("timer").classList.toggle("warn", left <= 300);
   if (left <= 0) finish();
 }
